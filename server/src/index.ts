@@ -18,6 +18,7 @@ import authRoutes from './routes/auth';
 import userRoutes from './routes/user';
 import contentRoutes from './routes/content';
 import socialRoutes from './routes/social';
+import socialMediaRoutes from './routes/socialMedia';
 import aiRoutes from './routes/ai';
 import analyticsRoutes from './routes/analytics';
 
@@ -71,6 +72,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/content', contentRoutes);
 app.use('/api/social', socialRoutes);
+app.use('/api/social-media', socialMediaRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/analytics', analyticsRoutes);
 
