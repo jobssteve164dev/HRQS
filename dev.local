@@ -1,0 +1,328 @@
+# AI数字智能体社交媒体管理系统 - 本地开发环境配置
+# 此文件包含开发环境所需的所有配置信息
+
+# =============================================================================
+# 项目基本信息
+# =============================================================================
+PROJECT_NAME="AI Social Agent"
+PROJECT_VERSION="1.0.0"
+PROJECT_DESCRIPTION="AI数字智能体社交媒体管理系统"
+PROJECT_AUTHOR="AI Social Agent Team"
+
+# =============================================================================
+# 开发环境配置
+# =============================================================================
+NODE_ENV=development
+DEBUG=true
+LOG_LEVEL=debug
+
+# =============================================================================
+# 端口配置
+# =============================================================================
+# 前端开发服务器端口
+CLIENT_PORT=3000
+# 后端API服务器端口
+SERVER_PORT=5000
+# MongoDB数据库端口
+MONGODB_PORT=27017
+# Redis缓存端口 (可选)
+REDIS_PORT=6379
+# WebSocket端口
+WEBSOCKET_PORT=5001
+
+# =============================================================================
+# 数据库配置
+# =============================================================================
+# MongoDB连接字符串
+MONGODB_URI=mongodb://localhost:27017/ai-social-agent-dev
+# 数据库名称
+DB_NAME=ai-social-agent-dev
+# 是否使用内存数据库 (开发时可选)
+USE_MEMORY_DB=false
+# 数据库连接池大小
+DB_POOL_SIZE=10
+
+# =============================================================================
+# 安全配置
+# =============================================================================
+# JWT密钥 (开发环境使用固定密钥，生产环境必须更改)
+JWT_SECRET=dev-jwt-secret-key-change-in-production
+# JWT过期时间
+JWT_EXPIRE=7d
+# 密码加密轮数
+BCRYPT_ROUNDS=12
+# API限流配置
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+
+# =============================================================================
+# AI服务配置
+# =============================================================================
+# DeepSeek API配置
+DEEPSEEK_API_KEY=your-deepseek-api-key-here
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_MODEL=deepseek-chat
+
+# OpenAI API配置
+OPENAI_API_KEY=your-openai-api-key-here
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-3.5-turbo
+
+# Ollama本地配置
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama2
+
+# OpenRouter API配置
+OPENROUTER_API_KEY=your-openrouter-api-key-here
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+OPENROUTER_MODEL=openai/gpt-3.5-turbo
+
+# AI内容生成配置
+AI_MAX_TOKENS=1000
+AI_TEMPERATURE=0.7
+AI_TOP_P=1.0
+AI_FREQUENCY_PENALTY=0.0
+AI_PRESENCE_PENALTY=0.0
+
+# =============================================================================
+# 社交媒体API配置
+# =============================================================================
+# X (Twitter) API配置
+TWITTER_API_KEY=your-twitter-api-key
+TWITTER_API_SECRET=your-twitter-api-secret
+TWITTER_ACCESS_TOKEN=your-twitter-access-token
+TWITTER_ACCESS_TOKEN_SECRET=your-twitter-access-token-secret
+TWITTER_BEARER_TOKEN=your-twitter-bearer-token
+
+# 微博API配置
+WEIBO_APP_KEY=your-weibo-app-key
+WEIBO_APP_SECRET=your-weibo-app-secret
+WEIBO_REDIRECT_URI=http://localhost:3000/auth/weibo/callback
+
+# 小红书API配置
+XIAOHONGSHU_APP_KEY=your-xiaohongshu-app-key
+XIAOHONGSHU_APP_SECRET=your-xiaohongshu-app-secret
+XIAOHONGSHU_REDIRECT_URI=http://localhost:3000/auth/xiaohongshu/callback
+
+# Facebook API配置
+FACEBOOK_APP_ID=your-facebook-app-id
+FACEBOOK_APP_SECRET=your-facebook-app-secret
+FACEBOOK_REDIRECT_URI=http://localhost:3000/auth/facebook/callback
+
+# 微信API配置
+WECHAT_APP_ID=your-wechat-app-id
+WECHAT_APP_SECRET=your-wechat-app-secret
+WECHAT_REDIRECT_URI=http://localhost:3000/auth/wechat/callback
+
+# 百度贴吧API配置
+TIEBA_APP_KEY=your-tieba-app-key
+TIEBA_APP_SECRET=your-tieba-app-secret
+TIEBA_REDIRECT_URI=http://localhost:3000/auth/tieba/callback
+
+# =============================================================================
+# 文件上传配置
+# =============================================================================
+# 上传文件大小限制 (字节)
+UPLOAD_MAX_SIZE=10485760
+# 允许的文件类型
+UPLOAD_ALLOWED_TYPES=image/jpeg,image/png,image/gif,image/webp,image/svg+xml
+# 上传目录
+UPLOAD_DIR=./uploads
+# 临时文件目录
+TEMP_DIR=./temp
+
+# =============================================================================
+# 日志配置
+# =============================================================================
+# 日志级别
+LOG_LEVEL=debug
+# 日志文件最大大小
+LOG_FILE_MAX_SIZE=20m
+# 日志文件最大数量
+LOG_FILE_MAX_FILES=5
+# 日志目录
+LOG_DIR=./logs
+# 是否启用控制台日志
+CONSOLE_LOG=true
+# 是否启用文件日志
+FILE_LOG=true
+
+# =============================================================================
+# 缓存配置
+# =============================================================================
+# Redis连接字符串 (可选)
+REDIS_URL=redis://localhost:6379
+# 缓存过期时间 (秒)
+CACHE_TTL=3600
+# 是否启用缓存
+ENABLE_CACHE=true
+
+# =============================================================================
+# 邮件配置 (可选)
+# =============================================================================
+# SMTP服务器配置
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-email-password
+# 发件人信息
+MAIL_FROM_NAME="AI Social Agent"
+MAIL_FROM_EMAIL=noreply@aisocialagent.com
+
+# =============================================================================
+# 监控和性能配置
+# =============================================================================
+# 是否启用性能监控
+ENABLE_MONITORING=true
+# 监控端口
+MONITORING_PORT=9090
+# 健康检查间隔 (秒)
+HEALTH_CHECK_INTERVAL=30
+# 内存使用警告阈值 (MB)
+MEMORY_WARNING_THRESHOLD=512
+# CPU使用警告阈值 (%)
+CPU_WARNING_THRESHOLD=80
+
+# =============================================================================
+# 开发工具配置
+# =============================================================================
+# 是否启用热重载
+HOT_RELOAD=true
+# 是否启用源码映射
+SOURCE_MAP=true
+# 是否启用TypeScript检查
+TYPESCRIPT_CHECK=true
+# ESLint配置
+ESLINT_ENABLED=true
+# Prettier配置
+PRETTIER_ENABLED=true
+
+# =============================================================================
+# 测试配置
+# =============================================================================
+# 测试数据库
+TEST_DB_NAME=ai-social-agent-test
+# 测试端口
+TEST_CLIENT_PORT=3001
+TEST_SERVER_PORT=5001
+# 是否启用测试模式
+TEST_MODE=false
+# 测试覆盖率阈值
+COVERAGE_THRESHOLD=80
+
+# =============================================================================
+# 代理配置
+# =============================================================================
+# 是否启用代理
+ENABLE_PROXY=false
+# 代理服务器地址
+PROXY_HOST=127.0.0.1
+PROXY_PORT=7890
+# 代理用户名 (可选)
+PROXY_USERNAME=
+# 代理密码 (可选)
+PROXY_PASSWORD=
+
+# =============================================================================
+# 开发环境特殊配置
+# =============================================================================
+# 是否启用调试模式
+DEBUG_MODE=true
+# 是否启用详细日志
+VERBOSE_LOGGING=true
+# 是否跳过某些检查
+SKIP_CHECKS=false
+# 开发环境标识
+DEV_ENVIRONMENT=true
+# 是否启用开发工具
+DEV_TOOLS=true
+
+# =============================================================================
+# 环境变量覆盖
+# =============================================================================
+# 这些变量会覆盖.env文件中的设置
+export NODE_ENV=development
+export DEBUG=true
+export LOG_LEVEL=debug
+
+# =============================================================================
+# 启动命令配置
+# =============================================================================
+# 客户端启动命令
+CLIENT_START_CMD="npm run dev"
+# 服务端启动命令
+SERVER_START_CMD="npm run dev"
+# 数据库启动命令
+DB_START_CMD="mongod --dbpath ./data/mongodb --port $MONGODB_PORT"
+
+# =============================================================================
+# 清理配置
+# =============================================================================
+# 清理时是否删除日志文件
+CLEAN_LOGS=true
+# 清理时是否删除临时文件
+CLEAN_TEMP=true
+# 清理时是否删除上传文件
+CLEAN_UPLOADS=false
+# 清理时是否重置数据库
+CLEAN_DATABASE=false
+
+# =============================================================================
+# 备份配置
+# =============================================================================
+# 是否启用自动备份
+AUTO_BACKUP=false
+# 备份目录
+BACKUP_DIR=./backups
+# 备份间隔 (小时)
+BACKUP_INTERVAL=24
+# 保留备份数量
+BACKUP_RETENTION=7
+
+# =============================================================================
+# 网络配置
+# =============================================================================
+# 允许的CORS源
+CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+# 请求超时时间 (毫秒)
+REQUEST_TIMEOUT=30000
+# 连接超时时间 (毫秒)
+CONNECTION_TIMEOUT=10000
+
+# =============================================================================
+# 功能开关
+# =============================================================================
+# 是否启用用户注册
+ENABLE_REGISTRATION=true
+# 是否启用社交登录
+ENABLE_SOCIAL_LOGIN=true
+# 是否启用内容审核
+ENABLE_CONTENT_MODERATION=true
+# 是否启用实时通知
+ENABLE_REALTIME_NOTIFICATIONS=true
+# 是否启用数据分析
+ENABLE_ANALYTICS=true
+# 是否启用API文档
+ENABLE_API_DOCS=true
+
+# =============================================================================
+# 开发环境检查清单
+# =============================================================================
+# 使用前请确保：
+# 1. 已安装 Node.js 18+ 版本
+# 2. 已安装 MongoDB (或使用内存数据库)
+# 3. 已配置所有必要的API密钥
+# 4. 已设置正确的端口号
+# 5. 已创建必要的目录结构
+# 6. 已安装项目依赖
+
+# =============================================================================
+# 快速启动命令
+# =============================================================================
+# 启动开发环境: ./dev.sh start
+# 停止开发环境: ./dev.sh stop
+# 重启开发环境: ./dev.sh restart
+# 检查服务状态: ./dev.sh status
+# 清理环境: ./dev.sh clean
+# 查看帮助: ./dev.sh help
