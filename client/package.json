@@ -19,7 +19,7 @@
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.8.1",
     "react-scripts": "5.0.1",
-    "electron": "^22.0.0",
+    "electron": "^38.2.2",
     "electron-is-dev": "^2.0.0",
     "@reduxjs/toolkit": "^1.9.3",
     "react-redux": "^8.0.5",
