@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Card,
   Form,
@@ -12,13 +12,19 @@ import {
   Tag,
   Divider,
   message,
+  Spin,
 } from 'antd';
 import {
   SendOutlined,
   RobotOutlined,
   EditOutlined,
   CopyOutlined,
+  SaveOutlined,
 } from '@ant-design/icons';
+import { useSelector } from 'react-redux';
+import { RootState } from '../store';
+import { contentApi, GenerateContentResponse } from '../services/contentApi';
+import { aiApi } from '../services/aiApi';
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -27,7 +33,10 @@ const { Option } = Select;
 const ContentGenerator: React.FC = () => {
   const [form] = Form.useForm();
   const [generatedContent, setGeneratedContent] = useState('');
+  const [generatedMetadata, setGeneratedMetadata] = useState<GenerateContentResponse['metadata'] | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const { personalities } = useSelector((state: RootState) => state.ai);
 
   const platforms = [
     { value: 'twitter', label: 'X (Twitter)', maxLength: 280 },
@@ -36,29 +45,69 @@ const ContentGenerator: React.FC = () => {
     { value: 'facebook', label: 'Facebook', maxLength: 2000 },
   ];
 
+  useEffect(() => {
+    // 加载AI人格列表
+    const loadPersonalities = async () => {
+      try {
+        await aiApi.getPersonalities();
+      } catch (error) {
+        console.error('加载AI人格列表失败:', error);
+      }
+    };
+    loadPersonalities();
+  }, []);
+
   const handleGenerate = async (values: any) => {
+    // 数据来源: POST /api/content/generate (后端AI服务)
+    // 数据流: ContentGenerator -> contentApi.generateContent -> /api/content/generate -> LLMService -> AI模型
     setIsGenerating(true);
     try {
-      // 模拟AI内容生成
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      const mockContent = `基于您的要求"${values.topic}"，我为您生成以下内容：
+      const response = await contentApi.generateContent({
+        topic: values.topic,
+        platform: values.platform,
+        tone: values.tone,
+        style: values.style,
+        keywords: values.keywords || [],
+        additionalInfo: values.additionalInfo,
+        aiPersonalityId: values.aiPersonalityId,
+      });
 
-${values.platform === 'twitter' ? 
-  '🚀 今天想和大家分享一些关于' + values.topic + '的思考。在这个快速变化的时代，我们需要保持学习和适应的能力。' :
-  values.platform === 'weibo' ?
-  '今天想和大家聊聊' + values.topic + '这个话题。在这个信息爆炸的时代，我们需要学会筛选和思考。' :
-  '关于' + values.topic + '这个话题，我想分享一些个人的见解。在这个充满挑战的时代，我们需要保持积极的心态和持续学习的能力。'
-}
-
-#${values.topic.replace(/\s+/g, '')} #思考 #分享`;
-
-      setGeneratedContent(mockContent);
+      setGeneratedContent(response.content);
+      setGeneratedMetadata(response.metadata);
       message.success('内容生成成功！');
-    } catch (error) {
-      message.error('内容生成失败，请重试');
+    } catch (error: any) {
+      console.error('内容生成失败:', error);
+      message.error(error.message || '内容生成失败，请检查后端AI服务是否正常运行');
     } finally {
       setIsGenerating(false);
+    }
+  };
+
+  const handleSaveDraft = async () => {
+    // 数据来源: POST /api/content (后端内容服务)
+    // 数据流: ContentGenerator -> contentApi.createContent -> /api/content -> ContentController -> MongoDB
+    if (!generatedContent) {
+      message.warning('请先生成内容');
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      const values = form.getFieldsValue();
+      await contentApi.createContent({
+        title: `${values.topic} - ${values.platform}`,
+        content: generatedContent,
+        type: 'text',
+        status: 'draft',
+        platforms: [values.platform],
+        tags: values.keywords || [],
+      });
+      message.success('内容已保存为草稿');
+    } catch (error: any) {
+      console.error('保存草稿失败:', error);
+      message.error(error.message || '保存失败');
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -146,6 +195,20 @@ ${values.platform === 'twitter' ?
               </Form.Item>
 
               <Form.Item
+                name="aiPersonalityId"
+                label="AI人格"
+                tooltip="选择用于生成内容的AI人格特征"
+              >
+                <Select placeholder="选择AI人格（可选）" allowClear>
+                  {personalities.map(personality => (
+                    <Option key={personality.id} value={personality.id}>
+                      {personality.name} - {personality.description}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+
+              <Form.Item
                 name="additionalInfo"
                 label="补充信息"
               >
@@ -162,8 +225,9 @@ ${values.platform === 'twitter' ?
                   icon={<SendOutlined />}
                   loading={isGenerating}
                   block
+                  size="large"
                 >
-                  {isGenerating ? '生成中...' : '生成内容'}
+                  {isGenerating ? '正在调用AI生成...' : '生成内容'}
                 </Button>
               </Form.Item>
             </Form>
@@ -175,22 +239,28 @@ ${values.platform === 'twitter' ?
             title="生成结果"
             extra={
               <Space>
-                <Text type="secondary">
-                  {generatedContent.length}/{maxLength} 字符
-                </Text>
                 {generatedContent && (
-                  <Button
-                    icon={<CopyOutlined />}
-                    onClick={handleCopyContent}
-                    size="small"
-                  >
-                    复制
-                  </Button>
+                  <>
+                    <Text type="secondary">
+                      {generatedContent.length}/{maxLength} 字符
+                    </Text>
+                    <Button
+                      icon={<CopyOutlined />}
+                      onClick={handleCopyContent}
+                      size="small"
+                    >
+                      复制
+                    </Button>
+                  </>
                 )}
               </Space>
             }
           >
-            {generatedContent ? (
+            {isGenerating ? (
+              <div style={{ textAlign: 'center', padding: '100px 0' }}>
+                <Spin size="large" tip="AI正在生成内容，请稍候..." />
+              </div>
+            ) : generatedContent ? (
               <div>
                 <div
                   style={{
@@ -211,19 +281,25 @@ ${values.platform === 'twitter' ?
                 <Space wrap>
                   <Tag color="blue">字数: {generatedContent.length}</Tag>
                   <Tag color="green">平台: {platforms.find(p => p.value === selectedPlatform)?.label}</Tag>
-                  <Tag color="orange">状态: 已生成</Tag>
+                  {generatedMetadata && (
+                    <>
+                      <Tag color="purple">语调: {generatedMetadata.tone}</Tag>
+                      <Tag color="orange">风格: {generatedMetadata.style}</Tag>
+                    </>
+                  )}
                 </Space>
                 
                 <div style={{ marginTop: 16 }}>
                   <Space>
-                    <Button type="primary" icon={<EditOutlined />}>
-                      编辑内容
-                    </Button>
-                    <Button>
+                    <Button 
+                      icon={<SaveOutlined />}
+                      onClick={handleSaveDraft}
+                      loading={isSaving}
+                    >
                       保存草稿
                     </Button>
-                    <Button type="primary" ghost>
-                      立即发布
+                    <Button type="primary" ghost disabled>
+                      立即发布 (开发中)
                     </Button>
                   </Space>
                 </div>
@@ -239,7 +315,13 @@ ${values.platform === 'twitter' ?
                   fontSize: 16,
                 }}
               >
-                请填写左侧表单并点击"生成内容"按钮
+                <Space direction="vertical" align="center">
+                  <RobotOutlined style={{ fontSize: 48 }} />
+                  <Text type="secondary">请填写左侧表单并点击"生成内容"按钮</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    确保后端AI服务已启动并配置了LLM提供商
+                  </Text>
+                </Space>
               </div>
             )}
           </Card>
