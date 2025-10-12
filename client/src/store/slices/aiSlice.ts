@@ -5,10 +5,25 @@ interface AIPersonality {
   name: string;
   description: string;
   traits: {
-    tone: 'formal' | 'casual' | 'humorous' | 'professional' | 'friendly';
-    style: 'concise' | 'detailed' | 'creative' | 'analytical';
-    interests: string[];
-    expertise: string[];
+    tone: string;
+    style: string;
+    vocabulary: string;
+    formality: string;
+    creativity: string;
+    interests?: string[];
+    expertise?: string[];
+  };
+  preferences?: {
+    topics: string[];
+    hashtagUsage: 'frequent' | 'moderate' | 'rare';
+    emojiUsage: 'frequent' | 'moderate' | 'rare';
+    contentLength: 'short' | 'medium' | 'long';
+  };
+  llmConfig?: {
+    provider: 'deepseek' | 'openai' | 'ollama' | 'openrouter';
+    model: string;
+    temperature: number;
+    maxTokens: number;
   };
   isActive: boolean;
   createdAt: string;

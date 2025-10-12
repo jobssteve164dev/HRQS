@@ -159,8 +159,8 @@ const AIPersonality: React.FC = () => {
                           <Tag color="cyan">风格: {personality.traits.style}</Tag>
                         </Space>
                         <Space wrap>
-                          {personality.traits.interests.map((interest: string) => (
-                            <Tag key={interest} size="small">{interest}</Tag>
+                          {personality.traits.interests?.map((interest: string) => (
+                            <Tag key={interest}>{interest}</Tag>
                           ))}
                         </Space>
                       </Space>
@@ -218,23 +218,27 @@ const AIPersonality: React.FC = () => {
                     </div>
                   </div>
                   
-                  <div>
-                    <Text strong>兴趣领域</Text>
-                    <div style={{ marginTop: 8 }}>
-                      {currentPersonality.traits.interests.map((interest: string) => (
-                        <Tag key={interest} size="small">{interest}</Tag>
-                      ))}
+                  {currentPersonality.traits.interests && currentPersonality.traits.interests.length > 0 && (
+                    <div>
+                      <Text strong>兴趣领域</Text>
+                      <div style={{ marginTop: 8 }}>
+                        {currentPersonality.traits.interests.map((interest: string) => (
+                          <Tag key={interest}>{interest}</Tag>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                   
-                  <div>
-                    <Text strong>专业领域</Text>
-                    <div style={{ marginTop: 8 }}>
-                      {currentPersonality.traits.expertise.map((expertise: string) => (
-                        <Tag key={expertise} size="small" color="blue">{expertise}</Tag>
-                      ))}
+                  {currentPersonality.traits.expertise && currentPersonality.traits.expertise.length > 0 && (
+                    <div>
+                      <Text strong>专业领域</Text>
+                      <div style={{ marginTop: 8 }}>
+                        {currentPersonality.traits.expertise.map((expertise: string) => (
+                          <Tag key={expertise} color="blue">{expertise}</Tag>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </Space>
               </div>
             ) : (

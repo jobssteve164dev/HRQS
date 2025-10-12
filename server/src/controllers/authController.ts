@@ -7,9 +7,10 @@ import { AppError } from '../middleware/errorHandler';
 
 // 生成JWT令牌
 const generateToken = (userId: string): string => {
-  return jwt.sign({ userId }, process.env.JWT_SECRET || 'fallback-secret', {
-    expiresIn: process.env.JWT_EXPIRE || '7d',
-  });
+  const secret: string = process.env.JWT_SECRET || 'fallback-secret-key-please-change-in-production';
+  const expiresIn: string = process.env.JWT_EXPIRE || '7d';
+  
+  return jwt.sign({ userId }, secret, { expiresIn: expiresIn });
 };
 
 // 用户注册

@@ -4,7 +4,7 @@ interface Content {
   id: string;
   title: string;
   content: string;
-  type: 'text' | 'image' | 'video' | 'link';
+  type: 'text' | 'image' | 'video' | 'mixed';
   status: 'draft' | 'scheduled' | 'published' | 'failed';
   platforms: string[];
   scheduledTime?: string;

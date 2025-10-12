@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Layout, message } from 'antd';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Sidebar from './components/Layout/Sidebar';
 import Header from './components/Layout/Header';
@@ -11,7 +11,7 @@ import SocialAccounts from './pages/SocialAccounts';
 import AIPersonality from './pages/AIPersonality';
 import Analytics from './pages/Analytics';
 import Settings from './pages/Settings';
-import { AppDispatch } from './store';
+import { AppDispatch, RootState } from './store';
 import { initializeApp } from './store/slices/appSlice';
 
 const { Content } = Layout;
@@ -30,6 +30,7 @@ declare global {
 
 const App: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const { sidebarCollapsed } = useSelector((state: RootState) => state.app);
 
   useEffect(() => {
     // 初始化应用
@@ -70,9 +71,16 @@ const App: React.FC = () => {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Sidebar />
-      <Layout>
+      <Layout style={{ 
+        marginLeft: sidebarCollapsed ? 80 : 240,
+        transition: 'margin-left 0.2s'
+      }}>
         <Header />
-        <Content>
+        <Content style={{ 
+          padding: '24px',
+          minHeight: 'calc(100vh - 64px)',
+          backgroundColor: '#f0f2f5'
+        }}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/content" element={<ContentGenerator />} />

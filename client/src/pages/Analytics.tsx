@@ -18,7 +18,7 @@ import {
   ShareAltOutlined,
   MessageOutlined,
   UserOutlined,
-  TrendingUpOutlined,
+  RiseOutlined,
 } from '@ant-design/icons';
 import { useSelector } from 'react-redux';
 import { RootState } from '../store';
@@ -217,7 +217,7 @@ const Analytics: React.FC = () => {
               title="平均互动率"
               value={mockAnalytics.engagementRate}
               suffix="%"
-              prefix={<TrendingUpOutlined />}
+              prefix={<RiseOutlined />}
               valueStyle={{ color: '#52c41a' }}
             />
           </Card>
